@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>200 Ngay Ben Nhau</title>
@@ -593,10 +593,178 @@
       }
     }
 
+    /* MÀN HÌNH TIỀN RƠI */
+    .money-rain-screen {
+      background: linear-gradient(135deg, #00c853 0%, #1de9b6 50%, #69f0ae 100%);
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .money-rain-title {
+      font-size: 48px;
+      color: white;
+      text-align: center;
+      text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      font-weight: bold;
+      margin-bottom: 20px;
+      z-index: 10;
+      animation: title-pulse 2s ease infinite;
+    }
+
+    @keyframes title-pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .money-rain-hint {
+      color: #ffd700;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      animation: pulse-hint 2s ease infinite;
+    }
+
+    .falling-money {
+      position: absolute;
+      font-size: 45px;
+      pointer-events: none;
+      z-index: 1;
+      animation: money-fall linear forwards, money-sway 2s ease-in-out infinite, money-glow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes money-fall {
+      0% {
+        top: -10%;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+        transform: translateX(var(--sway-end)) rotate(var(--rotate-end));
+      }
+    }
+
+    @keyframes money-sway {
+      0%, 100% {
+        transform: translateX(0) rotate(0deg);
+      }
+      25% {
+        transform: translateX(-30px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(0) rotate(0deg);
+      }
+      75% {
+        transform: translateX(30px) rotate(15deg);
+      }
+    }
+
+    @keyframes money-glow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5)) brightness(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 28px rgba(255, 215, 0, 1)) brightness(1.5);
+      }
+    }
+
+    /* MÀN HÌNH LỜI CHÚC & CẢM ƠN (GỘP) */
+    .wish-thank-screen {
+      background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .wish-thank-content {
+      max-width: 800px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease;
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wish-thank-content h1 {
+      font-size: 48px;
+      color: #ff0844;
+      margin: 0 0 30px 0;
+      text-shadow: 0 2px 10px rgba(255, 8, 68, 0.3);
+    }
+
+    .wish-thank-content .message-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 20px 0;
+      border-left: 5px solid #ff0844;
+      box-shadow: 0 5px 15px rgba(255, 8, 68, 0.1);
+    }
+
+    .wish-thank-content .message-box p {
+      color: #333;
+      font-size: 20px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .fox-emoji {
+      font-size: 80px;
+      animation: bounce-rotate 2s ease infinite;
+      filter: drop-shadow(0 5px 15px rgba(255, 8, 68, 0.3));
+    }
+
+    @keyframes bounce-rotate {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-10px) rotate(-5deg) scale(1.05);
+      }
+      50% {
+        transform: translateY(-20px) rotate(0deg) scale(1.1);
+      }
+      75% {
+        transform: translateY(-10px) rotate(5deg) scale(1.05);
+      }
+    }
+
     .firework-screen {
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
       flex-direction: column;
+      position: relative;
       cursor: pointer;
+      overflow: hidden;
     }
 
     .firework-content {
@@ -630,82 +798,6 @@
       }
       50% {
         opacity: 1;
-      }
-    }
-
-    .final-screen {
-      background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
-      flex-direction: column;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .final-content {
-      max-width: 800px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 50px;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      animation: fadeIn 1s ease;
-      position: relative;
-      z-index: 10;
-      backdrop-filter: blur(15px);
-      border: 2px solid rgba(255, 255, 255, 0.4);
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .final-content h1 {
-      font-size: 48px;
-      color: #ff0844;
-      margin: 0 0 30px 0;
-      text-shadow: 0 2px 10px rgba(255, 8, 68, 0.3);
-    }
-
-    .final-content .message-box {
-      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
-      padding: 30px;
-      border-radius: 15px;
-      margin: 20px 0;
-      border-left: 5px solid #ff0844;
-      box-shadow: 0 5px 15px rgba(255, 8, 68, 0.1);
-    }
-
-    .final-content .message-box p {
-      color: #333;
-      font-size: 20px;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    .fox-emoji {
-      font-size: 80px;
-      animation: bounce-rotate 2s ease infinite;
-      filter: drop-shadow(0 5px 15px rgba(255, 8, 68, 0.3));
-    }
-
-    @keyframes bounce-rotate {
-      0%, 100% {
-        transform: translateY(0) rotate(0deg) scale(1);
-      }
-      25% {
-        transform: translateY(-10px) rotate(-5deg) scale(1.05);
-      }
-      50% {
-        transform: translateY(-20px) rotate(0deg) scale(1.1);
-      }
-      75% {
-        transform: translateY(-10px) rotate(5deg) scale(1.05);
       }
     }
 
@@ -879,8 +971,20 @@
         padding: 30px 20px;
       }
 
-      .final-content {
+      .wish-thank-content {
         padding: 30px 20px;
+      }
+
+      .money-rain-title {
+        font-size: 32px;
+      }
+
+      .money-rain-hint {
+        font-size: 16px;
+      }
+
+      .falling-money {
+        font-size: 35px;
       }
 
       .envelope-title, .firework-title {
@@ -914,123 +1018,118 @@
       .envelope-hint {
         font-size: 16px;
       }
+
+      .wish-thank-content h1 {
+        font-size: 36px;
+      }
+
+      .wish-thank-content .message-box p {
+        font-size: 18px;
+      }
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
   <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
- </head>
- <body>
+</head>
+<body>
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <div id="loginScreen" class="screen login-screen active">
    <div class="login-box">
     <h1>💕 200 Ngày Kỷ Niệm 💕</h1>
-    <p>Nhập ngày bắt đầu của chúng ta</p><input type="text" id="passwordInput" placeholder="Nhập mật khẩu..." maxlength="10"> <button id="submitBtn">Mở Khóa 🔓</button>
+    <p>Nhập ngày bắt đầu của chúng ta</p>
+    <input type="text" id="passwordInput" placeholder="Nhập mật khẩu..." maxlength="10">
+    <button id="submitBtn">Mở Khóa 🔓</button>
     <div id="errorMessage" class="error-message"></div>
    </div>
   </div>
+
+  <!-- MÀN HÌNH ĐẾM NGƯỢC -->
   <div id="countdownScreen" class="screen countdown-screen">
-   <div class="countdown-number" id="countdownNumber">
-    3
-   </div>
+   <div class="countdown-number" id="countdownNumber">3</div>
   </div>
+
+  <!-- MÀN HÌNH TRÒ CHƠI -->
   <div id="gameScreen" class="screen game-screen">
    <div class="game-box">
     <h2 id="gameTitle">🎯 Vượt Thử Thách 🎯</h2>
-    <div class="question-number" id="questionNumber">
-     Câu hỏi 1/4
-    </div>
+    <div class="question-number" id="questionNumber">Câu hỏi 1/4</div>
     <div class="progress-bar">
      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
     </div>
     <form id="gameForm">
      <div id="questionContainer"></div>
-     <div class="game-error" id="gameError"></div><button type="submit" id="gameSubmitBtn">Tiếp theo</button>
+     <div class="game-error" id="gameError"></div>
+     <button type="submit" id="gameSubmitBtn">Tiếp theo</button>
     </form>
    </div>
   </div>
+
+  <!-- MÀN HÌNH PHONG BÌ (3 PHONG BÌ) -->
   <div id="envelopeScreen" class="screen envelope-screen">
    <div class="envelope-title">
-    🧧 Anh có 3 điều muốn gửi đến Cục Cưng của anh 💗 🧧
+    🧧💝 Anh có 3 điều muốn gửi đến<br>Cục Cưng của anh nà hehe<br>3 điều mà em muốn đó:)) 💗 🧧
    </div>
    <div class="envelope-container">
     <div class="envelope" data-envelope="1">
-     <div class="envelope-fu">
-      🤩
-     </div>
-     <div class="envelope-number">
-      1
-     </div>
+     <div class="envelope-fu">🤩</div>
+     <div class="envelope-number">1</div>
     </div>
     <div class="envelope" data-envelope="2">
-     <div class="envelope-fu">
-      💗
-     </div>
-     <div class="envelope-number">
-      2
-     </div>
+     <div class="envelope-fu">⭐</div>
+     <div class="envelope-number">2</div>
     </div>
     <div class="envelope" data-envelope="3">
-     <div class="envelope-fu">
-      😘
-     </div>
-     <div class="envelope-number">
-      3
-     </div>
+     <div class="envelope-fu">💝</div>
+     <div class="envelope-number">3</div>
     </div>
    </div>
   </div>
+
+  <!-- OVERLAY HIỆU ỨNG NỔ -->
   <div id="envelopeBurstOverlay" class="envelope-burst-overlay">
    <div class="burst-content">
-    <div class="burst-message" id="burstMessage">
-     🎊 LÌ XÌ ĐẾN RỒI! 🎊
-    </div>
-    <div class="burst-hint">
-     🦊 Nhấn vào màn hình để tiếp tục 🦊
-    </div>
+    <div class="burst-message" id="burstMessage">🎊LÌ XÌ ĐẾN RỒI🎊</div>
+    <div class="burst-hint">🦊 Nhấn vào màn hình để tiếp tục 🦊</div>
    </div>
   </div>
+
+  <!-- MÀN HÌNH TIỀN RƠI (PHONG BÌ 1) -->
+  <div id="moneyRainScreen" class="screen money-rain-screen">
+   <div class="money-rain-title">💰TIỀN RƠI RÙI NÀ LỤM ĂN ĐI💵</div>
+   <div class="money-rain-hint">✨Khoái Khoái Chải Nước Mín:)✨</div>
+  </div>
+
+  <!-- MÀN HÌNH PHÁO HOA (PHONG BÌ 2) -->
   <div id="fireworkScreen" class="screen firework-screen">
    <div class="firework-content">
-    <div class="firework-title">
-     🎆 Pháo Hoa Dành Cho Em Yêu! 🎆
-    </div>
-    <div class="back-hint">
-     😘 Nhấn 2 lần để quay lại 😘
-    </div>
+    <div class="firework-title">🎆Đã he được ngắm pháo hoa sớm:)🎆</div>
+    <div class="back-hint">😘 Nhấn 2 lần để quay lại 😘</div>
    </div>
   </div>
-  <div id="wishScreen" class="screen final-screen">
-   <div class="final-content">
-    <div class="fox-emoji">
-     🐶💗🦊
-    </div>
-    <h1>🎁 Lời Chúc Dành Cho <span id="wishNickname">Cáo Con</span> 🎁</h1>
+
+  <!-- MÀN HÌNH LỜI CHÚC & CẢM ƠN GỘP (PHONG BÌ 3) -->
+  <div id="wishThankScreen" class="screen wish-thank-screen">
+   <div class="wish-thank-content">
+    <div class="fox-emoji">🐶💗🦊</div>
+    <h1>🎁Lời Chúc và Cảm Ơn Dành Cho <span id="wishNickname">Cáo Con</span>🎁</h1>
+    
     <div class="message-box">
-     <p id="wishMessageDisplay">🥰Chúc em luôn xinh đẹp, vui vẻ và hạnh phúc mỗi ngày, không được buồn hay gì hết đó. Anh mong rằng nụ cười của em sẽ luôn rạng rỡ như ánh mặt trời🥰</p>
+     <p id="wishMessageDisplay">🥰Chúc em luôn xinh đẹp, vui vẻ và hạnh phúc mỗi ngày. Anh mong em lúc nào cũng thoải mái, hogg có được buồn với không lo đó nhe, vì em xứng đáng với những điều tốt đẹp nhất. Hy vọng nụ cười của em sẽ luôn rạng rỡ như nữ thần mặt trời và anh lúc nào cũng muốn thấy em thật hạnh phúc, HeHe;)🥰</p>
     </div>
-    <div class="back-hint">
-     🦊 Nhấn 2 lần để quay lại 🦊
-    </div>
-   </div>
-  </div>
-  <div id="thankScreen" class="screen final-screen">
-   <div class="final-content">
-    <div class="fox-emoji">
-     🦊
-    </div>
-    <h1>💖 Lời Cảm Ơn Chân Thành 💖</h1>
+    
     <div class="message-box">
-     <p id="thankMessageDisplay">💗Cảm ơn em đã ở bên anh suốt 200 ngày qua. Em là điều tuyệt vời nhất trong cuộc đời anh. Anh yêu em nhiều lắm💗</p>
+     <p id="thankMessageDisplay">💗Cảm ơn em đã ở bên anh suốt 200 ngày qua. 200 ngày không quá dài nhưng đủ để anh biết rằng em là điều tuyệt vời nhất trong cuộc đời anh. Mỗi khoảnh khắc bên em đều khiến anh hạnh phúc và bình yên theo cách đặc biệt mà chỉ em mới mang lại. Cảm ơn em vì đã yêu anh, kiên nhẫn với anh và luôn đồng hành cùng anh. Chỉ cần nghĩ đến em thôi là mọi mệt mỏi của anh tan biến. Anh yêu em rất nhiều, không chỉ hôm nay mà là từ bây giờ và mãi về sau. Cảm ơn em, Cáo Con của anh💗</p>
     </div>
-    <div class="back-hint">
-     🦊 Nhấn 2 lần để quay lại 🦊
-    </div>
+    
+    <div class="back-hint">🦊 Nhấn 2 lần để quay lại 🦊</div>
    </div>
   </div>
+
   <script>
     const defaultConfig = {
       nickname: "Cáo Con",
-      wish_message: "🥰Chúc em luôn xinh đẹp, vui vẻ và hạnh phúc mỗi ngày, không được buồn hay gì hết đó. Anh mong rằng nụ cười của em sẽ luôn rạng rỡ như ánh mặt trời🥰",
+      wish_message: "🥰Chúc em luôn xinh đẹp, vui vẻ và hạnh phúc mỗi ngày, không được buồn hay gì hết đó. Anh mong rằng nụ cười của em sẽ luôn rạng rỡ như nữ thần mặt trời luôn nhá🥰",
       thank_message: "💗Cảm ơn em đã ở bên anh suốt 200 ngày qua. Em là điều tuyệt vời nhất trong cuộc đời anh. Anh yêu em nhiều lắm💗",
       background_image_url: "",
       primary_color: "#ff0844",
@@ -1041,6 +1140,7 @@
     };
 
     let fireworkInterval = null;
+    let moneyRainInterval = null;
     let currentQuestion = 0;
     let clickCount = 0;
     let currentScreen = '';
@@ -1219,6 +1319,29 @@
       noise.stop(now + 0.4);
     }
 
+    function playMoneySound() {
+      initAudioContext();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          
+          const now = audioContext.currentTime;
+          const freq = 800 + Math.random() * 400;
+          oscillator.frequency.setValueAtTime(freq, now);
+          
+          gainNode.gain.setValueAtTime(0.1, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+          
+          oscillator.start(now);
+          oscillator.stop(now + 0.3);
+        }, i * 50);
+      }
+    }
+
     const questions = [
       {
         question: "🎨 Anh thích màu gì nhất?",
@@ -1277,7 +1400,7 @@
         }
       });
 
-      const gradientScreens = document.querySelectorAll('.login-screen, .countdown-screen, .envelope-screen, .final-screen');
+      const gradientScreens = document.querySelectorAll('.login-screen, .countdown-screen, .envelope-screen, .wish-thank-screen');
       gradientScreens.forEach(screen => {
         if (!bgUrl || bgUrl.trim() === '') {
           screen.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%)`;
@@ -1289,7 +1412,7 @@
         loginBoxH1.style.color = config.primary_color || defaultConfig.primary_color;
       }
 
-      const finalContentH1s = document.querySelectorAll('.final-content h1');
+      const finalContentH1s = document.querySelectorAll('.wish-thank-content h1');
       finalContentH1s.forEach(h1 => {
         h1.style.color = config.primary_color || defaultConfig.primary_color;
         h1.style.fontFamily = `${config.font_family || defaultConfig.font_family}, serif`;
@@ -1423,86 +1546,125 @@
       }
     }
 
+    function startMoneyRain() {
+        const moneyEmojis = ['💵', '💴', '💶', '💷', '💰', '💸', '💎', '🪙'];
+        const container = document.getElementById('moneyRainScreen');
+        
+        // Xóa tiền cũ nếu có
+        const oldMoney = document.querySelectorAll('.falling-money');
+        oldMoney.forEach(m => m.remove());
+        
+        // Tạo tiền mới liên tục
+        moneyRainInterval = setInterval(() => {
+            for (let i = 0; i < 1; i++) {
+                setTimeout(() => {
+                    const money = document.createElement('div');
+                    money.className = 'falling-money';
+                    money.textContent = moneyEmojis[Math.floor(Math.random() * moneyEmojis.length)];
+                    money.style.left = Math.random() * 100 + '%';
+                    money.style.animationDuration = (Math.random() * 2 + 4) + 's';
+                    money.style.setProperty('--sway-end', (Math.random() * 80 - 40) + 'px');
+                    money.style.setProperty('--rotate-end', (Math.random() * 540 - 270) + 'deg');
+                    
+                    container.appendChild(money);
+                    
+                    // Tự động xóa sau khi rơi xong
+                    setTimeout(() => {
+                        if (money.parentNode) money.remove();
+                    }, 7000);
+                }, i * 150);
+            }
+        }, 500);
+    }
+
+    function stopMoneyRain() {
+        if (moneyRainInterval) {
+            clearInterval(moneyRainInterval);
+            moneyRainInterval = null;
+        }
+    }
+
     function createFirework(x, y) {
-      const colors = ['#ff0844', '#ffd700', '#00ff88', '#00ccff', '#ff6b6b', '#ff1493', '#00ff00'];
-      const particles = 25;
-      
-      for (let i = 0; i < particles; i++) {
-        const firework = document.createElement('div');
-        firework.className = 'firework';
-        firework.style.background = colors[Math.floor(Math.random() * colors.length)];
-        firework.style.left = x + 'px';
-        firework.style.top = y + 'px';
+        const colors = ['#ff0844', '#ffd700', '#00ff88', '#00ccff', '#ff6b6b', '#9d4edd', '#06ffa5'];
+        const particles = 20;
         
-        const angle = (Math.PI * 2 * i) / particles;
-        const velocity = 100 + Math.random() * 150;
-        const tx = Math.cos(angle) * velocity;
-        const ty = Math.sin(angle) * velocity;
-        
-        firework.style.setProperty('--tx', tx + 'px');
-        firework.style.setProperty('--ty', ty + 'px');
-        
-        document.getElementById('fireworkScreen').appendChild(firework);
-        
-        setTimeout(() => {
-          if (firework.parentNode) {
-            firework.parentNode.removeChild(firework);
-          }
-        }, 1000);
-      }
-      playFireworkSound();
+        for (let i = 0; i < particles; i++) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            
+            const angle = (Math.PI * 2 * i) / particles;
+            const velocity = 100 + Math.random() * 120;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity;
+            
+            firework.style.setProperty('--tx', tx + 'px');
+            firework.style.setProperty('--ty', ty + 'px');
+            
+            document.getElementById('fireworkScreen').appendChild(firework);
+            
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.parentNode.removeChild(firework);
+                }
+            }, 1000);
+        }
+        playFireworkSound();
     }
 
     function startFireworks() {
-      if (fireworkInterval) {
-        clearInterval(fireworkInterval);
-      }
-      
-      fireworkInterval = setInterval(() => {
-        const x = Math.random() * window.innerWidth;
-        const y = Math.random() * window.innerHeight * 0.6;
-        createFirework(x, y);
-      }, 600);
+        if (fireworkInterval) {
+            clearInterval(fireworkInterval);
+        }
+        
+        fireworkInterval = setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.6;
+            createFirework(x, y);
+        }, 800);
     }
 
     function stopFireworks() {
-      if (fireworkInterval) {
-        clearInterval(fireworkInterval);
-        fireworkInterval = null;
-      }
+        if (fireworkInterval) {
+            clearInterval(fireworkInterval);
+            fireworkInterval = null;
+        }
     }
 
     function createFireflies(container) {
-      const fireflyCount = 12;
-      for (let i = 0; i < fireflyCount; i++) {
-        const firefly = document.createElement('div');
-        firefly.className = 'firefly';
+        const fireflyCount = 10;
         
-        const startX = Math.random() * 100;
-        const startY = Math.random() * 100;
-        firefly.style.left = startX + '%';
-        firefly.style.top = startY + '%';
-        
-        const moveX1 = (Math.random() - 0.5) * 120;
-        const moveY1 = (Math.random() - 0.5) * 100;
-        const moveX2 = (Math.random() - 0.5) * 140;
-        const moveY2 = (Math.random() - 0.5) * 120;
-        
-        firefly.style.setProperty('--move-x1', moveX1 + 'px');
-        firefly.style.setProperty('--move-y1', moveY1 + 'px');
-        firefly.style.setProperty('--move-x2', moveX2 + 'px');
-        firefly.style.setProperty('--move-y2', moveY2 + 'px');
-        
-        firefly.style.animationDuration = (Math.random() * 8 + 12) + 's';
-        firefly.style.animationDelay = (Math.random() * 10) + 's';
-        
-        container.appendChild(firefly);
-      }
+        for (let i = 0; i < fireflyCount; i++) {
+            const firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            
+            const startX = Math.random() * 100;
+            const startY = Math.random() * 100;
+            firefly.style.left = startX + '%';
+            firefly.style.top = startY + '%';
+            
+            const moveX1 = (Math.random() - 0.5) * 100;
+            const moveY1 = (Math.random() - 0.5) * 80;
+            const moveX2 = (Math.random() - 0.5) * 120;
+            const moveY2 = (Math.random() - 0.5) * 100;
+            
+            firefly.style.setProperty('--move-x1', moveX1 + 'px');
+            firefly.style.setProperty('--move-y1', moveY1 + 'px');
+            firefly.style.setProperty('--move-x2', moveX2 + 'px');
+            firefly.style.setProperty('--move-y2', moveY2 + 'px');
+            
+            firefly.style.animationDuration = (Math.random() * 7 + 10) + 's';
+            firefly.style.animationDelay = (Math.random() * 8) + 's';
+            
+            container.appendChild(firefly);
+        }
     }
 
     function createFloatingHearts(container) {
-      const hearts = ['💕', '💖', '💗', '💓', '❤️', '💝'];
-      for (let i = 0; i < 10; i++) {
+      const hearts = [];
+      for (let i = 0; i < 0; i++) {
         const heart = document.createElement('div');
         heart.className = 'floating-heart';
         heart.textContent = hearts[i % hearts.length];
@@ -1566,7 +1728,7 @@
 
     function createBurstStickers(x, y) {
       const stickers = ['💖', '💝', '🎉', '✨', '🌟', '💫', '🎊', '🎁', '💕', '💗', '⭐', '🌸'];
-      const stickerCount = 20;
+      const stickerCount = 7;
       
       for (let i = 0; i < stickerCount; i++) {
         const sticker = document.createElement('div');
@@ -1591,7 +1753,7 @@
           if (sticker.parentNode) {
             sticker.parentNode.removeChild(sticker);
           }
-        }, 1200);
+        }, 1000);
       }
     }
 
@@ -1617,11 +1779,11 @@
       }, 600);
       
       if (envelopeNum === 1) {
-        burstMessage.innerHTML = '🎆 PHÁO HOA<br>RỰC RỠ! 🎆';
+        burstMessage.innerHTML = '💰CHO EM<br>TIỀN NÀ:)💰';
       } else if (envelopeNum === 2) {
-        burstMessage.innerHTML = '😘 LỜI CHÚC<br>YÊU THƯƠNG 🎁';
+        burstMessage.innerHTML = '🎆XEM ĐI<br>CÓ ĐẸP KHUM;)🎆';
       } else if (envelopeNum === 3) {
-        burstMessage.innerHTML = '💖 LỜI CẢM ƠN<br>CHÂN THÀNH! 💖';
+        burstMessage.innerHTML = '💝ĐỪNG CÓ<br>CẢM ĐỘNG NHE:)💝';
       }
       
       overlay.onclick = function() {
@@ -1631,17 +1793,19 @@
         
         setTimeout(() => {
           if (envelopeNum === 1) {
+            switchScreen('envelopeScreen', 'moneyRainScreen');
+            startMoneyRain();
+          } else if (envelopeNum === 2) {
             switchScreen('envelopeScreen', 'fireworkScreen');
             startFireworks();
-          } else if (envelopeNum === 2) {
-            switchScreen('envelopeScreen', 'wishScreen');
           } else if (envelopeNum === 3) {
-            switchScreen('envelopeScreen', 'thankScreen');
+            switchScreen('envelopeScreen', 'wishThankScreen');
           }
         }, 300);
       };
     }
 
+    // Xử lý sự kiện đăng nhập
     document.getElementById('submitBtn').addEventListener('click', function(e) {
       e.preventDefault();
       initAudioContext();
@@ -1654,7 +1818,7 @@
         startCountdown();
         playWindChimeSound();
       } else {
-        errorMessage.textContent = '❌ Mật khẩu không đúng. Hãy thử lại! 💔';
+        errorMessage.textContent = '😖Sai rùi đó, Xin cucdangg hãy thử lại😘';
         playSoftBubbleSound();
       }
     });
@@ -1666,6 +1830,7 @@
       }
     });
 
+    // Xử lý sự kiện trò chơi
     document.getElementById('gameForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const answer = document.getElementById('answer').value;
@@ -1673,13 +1838,13 @@
       const q = questions[currentQuestion];
       
       if (!answer || answer === 'Chọn...' || answer === 'Chọn màu...' || answer === 'Chọn trái cây...') {
-        gameError.textContent = '❌ Vui lòng trả lời câu hỏi!';
+        gameError.textContent = '🥺Trả lời câu hỏi dii😭';
         playSoftBubbleSound();
         return;
       }
       
       if (q.exactAnswer && answer.trim() !== q.exactAnswer) {
-        gameError.textContent = '❌ Câu trả lời chưa chính xác. Hãy thử lại!';
+        gameError.textContent = '😖Mật khẩu sai rùi. Xin cucdangg hãy thử lại😘';
         playSoftBubbleSound();
         return;
       }
@@ -1699,6 +1864,7 @@
       }
     });
 
+    // Xử lý sự kiện phong bì
     document.getElementById('envelopeScreen').addEventListener('click', function(e) {
       if (e.target.closest('.envelope-container')) {
         const envelope = e.target.closest('.envelope');
@@ -1732,6 +1898,21 @@
       }
     });
 
+    // Xử lý sự kiện màn hình tiền rơi
+    document.getElementById('moneyRainScreen').addEventListener('click', function() {
+      clickCount++;
+      
+      if (clickCount === 1) {
+        playWaterDropSound();
+      } else if (clickCount >= 2) {
+        playBackSound();
+        stopMoneyRain();
+        resetEnvelopes();
+        switchScreen('moneyRainScreen', 'envelopeScreen');
+      }
+    });
+
+    // Xử lý sự kiện màn hình pháo hoa
     document.getElementById('fireworkScreen').addEventListener('click', function() {
       clickCount++;
       
@@ -1745,7 +1926,8 @@
       }
     });
 
-    document.getElementById('wishScreen').addEventListener('click', function() {
+    // Xử lý sự kiện màn hình lời chúc & cảm ơn
+    document.getElementById('wishThankScreen').addEventListener('click', function() {
       clickCount++;
       
       if (clickCount === 1) {
@@ -1753,33 +1935,23 @@
       } else if (clickCount >= 2) {
         playBackSound();
         resetEnvelopes();
-        switchScreen('wishScreen', 'envelopeScreen');
+        switchScreen('wishThankScreen', 'envelopeScreen');
       }
     });
 
-    document.getElementById('thankScreen').addEventListener('click', function() {
-      clickCount++;
-      
-      if (clickCount === 1) {
-        playWaterDropSound();
-      } else if (clickCount >= 2) {
-        playBackSound();
-        resetEnvelopes();
-        switchScreen('thankScreen', 'envelopeScreen');
-      }
-    });
-
+    // Khởi tạo hiệu ứng khi trang web tải xong
     window.addEventListener('DOMContentLoaded', function() {
       createFireflies(document.getElementById('envelopeScreen'));
       createFireflies(document.getElementById('loginScreen'));
-      createFloatingHearts(document.getElementById('wishScreen'));
-      createSparkles(document.getElementById('wishScreen'));
-      createFloatingHearts(document.getElementById('thankScreen'));
-      createSparkles(document.getElementById('thankScreen'));
+      createFloatingHearts(document.getElementById('wishThankScreen'));
+      createSparkles(document.getElementById('wishThankScreen'));
+      createFloatingHearts(document.getElementById('fireworkScreen'));
+      createSparkles(document.getElementById('fireworkScreen'));
       createStars(document.getElementById('gameScreen'));
       createFireflies(document.getElementById('countdownScreen'));
     });
 
+    // SDK tích hợp
     if (window.elementSdk) {
       window.elementSdk.init({
         defaultConfig,
@@ -1789,5 +1961,5 @@
       });
     }
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a92689f82b8fce7',t:'MTc2NDkyNTgwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
