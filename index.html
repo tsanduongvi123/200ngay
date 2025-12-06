@@ -1556,7 +1556,7 @@
         
         // Tạo tiền mới liên tục
         moneyRainInterval = setInterval(() => {
-            for (let i = 0; i < 1; i++) {
+            for (let i = 0; i < 2; i++) {
                 setTimeout(() => {
                     const money = document.createElement('div');
                     money.className = 'falling-money';
@@ -1728,7 +1728,7 @@
 
     function createBurstStickers(x, y) {
       const stickers = ['💖', '💝', '🎉', '✨', '🌟', '💫', '🎊', '🎁', '💕', '💗', '⭐', '🌸'];
-      const stickerCount = 7;
+      const stickerCount = 10;
       
       for (let i = 0; i < stickerCount; i++) {
         const sticker = document.createElement('div');
